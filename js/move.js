@@ -63,6 +63,7 @@ export function move(direction) {
         current[index] = [element[0] + 1, element[1]];
       });
       draw();
+      addScore(0);
     }
   }
 }
@@ -103,7 +104,7 @@ export function freeze() {
       cel.classList.add("taken");
     }
   });
-
+  checkLines(); 
   spawnNewTetro();
 }
 
@@ -161,6 +162,8 @@ export function restartGame() {
   // Reset game state
   gameOver = false;
   setDropCounter(0);
+  score = 0;
+  scoreDisplay.textContent = score;
 
   // Spawn a new tetromino
   spawnNewTetro();
@@ -175,7 +178,42 @@ export function restartGame() {
 
 let currentRotation = 0;
 
-export function rotate() {}
+// Replace your empty rotate function with this implementation
+export function rotate() {
+  // Save current position in case rotation is invalid
+  const originalPosition = current.map(element => [...element]);
+  
+  // Undraw current piece
+  undraw();
+  
+  // Calculate center of rotation (using first block as reference point)
+  const centerX = current[0][0];
+  const centerY = current[0][1];
+  
+  // Rotate each block around the center (90 degrees clockwise)
+  current.forEach((element, index) => {
+    // Translate to origin, rotate, translate back
+    const x = element[0] - centerX;
+    const y = element[1] - centerY;
+    
+    // Rotate 90 degrees clockwise: (x,y) -> (y,-x)
+    current[index] = [centerX + y, centerY - x];
+  });
+  
+  // Check if rotation is valid (not colliding with walls or other pieces)
+  if (current.some(element => 
+      element[0] < 0 || 
+      element[0] > 9 || 
+      element[1] > 19 || 
+      element[1] < 0 || 
+      isTaken(element))) {
+    // If invalid, revert to original position
+    current = originalPosition;
+  }
+  
+  // Draw piece in new position
+  draw();
+}
 document.addEventListener("keydown", (e) => {
   if (e.key == "ArrowLeft") {
     move("left");
@@ -203,4 +241,51 @@ export function pause() {
 
 export function continueGame() {
   update()
+}
+let score = 0;
+const scoreDisplay = document.querySelector('.score-count');
+
+export function addScore(linesCleared) {
+  const points = [0, 10, 20, 30, 40]; // Points for clearing 0, 1, 2, 3, 4 lines respectively
+  score += points[linesCleared];
+  scoreDisplay.textContent = score;
+}
+export function checkLines() {
+  let linesCleared = 0;
+  for (let y = 19; y >= 0; y--) {
+    let isLineFull = true;
+    for (let x = 0; x < 10; x++) {
+      const cel = document.querySelector(`.cell[data-x="${x}"][data-y="${y}"]`);
+      if (!cel || !cel.classList.contains("taken")) {
+        isLineFull = false;
+        break;
+      }
+    }
+    if (isLineFull) {
+      linesCleared++;
+      // Clear the line
+      for (let x = 0; x < 10; x++) {
+        const cel = document.querySelector(`.cell[data-x="${x}"][data-y="${y}"]`);
+        cel.style.backgroundColor = "";
+        cel.classList.remove("taken");
+      }
+      // Move all lines above down
+      for (let yy = y - 1; yy >= 0; yy--) {
+        for (let x = 0; x < 10; x++) {
+          const celAbove = document.querySelector(`.cell[data-x="${x}"][data-y="${yy}"]`);
+          if (celAbove && celAbove.classList.contains("taken")) {
+            const celBelow = document.querySelector(`.cell[data-x="${x}"][data-y="${yy + 1}"]`);
+            celBelow.style.backgroundColor = celAbove.style.backgroundColor;
+            celBelow.classList.add("taken");
+            celAbove.style.backgroundColor = "";
+            celAbove.classList.remove("taken");
+          }
+        }
+      }
+      y++; // Re-check the same line after shifting down
+    }
+  }
+  if (linesCleared > 0) {
+    addScore(linesCleared);
+  }
 }
