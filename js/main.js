@@ -1,3 +1,7 @@
+
+
+
+
 import { creatBoard } from "./index.js";
 import { draw, move, restartGame, rotate } from "./move.js";
 export let animationFrameId;
@@ -39,6 +43,7 @@ export function update(time = 0) {
   if (dropCounter > dropInterval) {
     move("down");
     dropCounter = 0;
+    addScore(0);
   }
   animationFrameId = requestAnimationFrame(update);
 }
