@@ -174,31 +174,44 @@ export function restartGame() {
 // Replace your empty rotate function with this implementation
 export function rotate() {
   if (!variables.move) return;
-
+  
   // Save current position in case rotation is invalid
-  const originalPosition = current.map((element) => [...element]);
-
+  const originalPosition = current.map(element => [...element]);
+  
+  // Check if it's a square tetromino (2x2 shape)
+  const isSquare = isSquareTetromino();
+  
+  // No need to rotate if it's a square
+  if (isSquare) return;
+  
   // Undraw current piece
   undraw();
-
-  // Calculate center of rotation (using first block as reference point)
-  const centerX = current[0][0];
-  const centerY = current[0][1];
-
+  
+  // Calculate the actual center of the tetromino
+  let sumX = 0, sumY = 0;
+  current.forEach(element => {
+    sumX += element[0];
+    sumY += element[1];
+  });
+  
+  // Find the geometric center (average position)
+  const centerX = Math.round(sumX / current.length);
+  const centerY = Math.round(sumY / current.length);
+  
   // Rotate each block around the center (90 degrees clockwise)
   current.forEach((element, index) => {
     // Translate to origin, rotate, translate back
     const x = element[0] - centerX;
     const y = element[1] - centerY;
-
+    
     // Rotate 90 degrees clockwise: (x,y) -> (y,-x)
     current[index] = [centerX + y, centerY - x];
   });
-
+  
   // Check if rotation is valid (not colliding with walls or other pieces)
   if (
     current.some(
-      (element) =>
+      element =>
         element[0] < 0 ||
         element[0] > 9 ||
         element[1] > 19 ||
@@ -209,9 +222,28 @@ export function rotate() {
     // If invalid, revert to original position
     current = originalPosition;
   }
-
+  
   // Draw piece in new position
   draw();
+}
+
+// Helper function to identify if the current tetromino is a square
+function isSquareTetromino() {
+  // If we have 4 blocks (which all tetrominos do)
+  if (current.length !== 4) return false;
+  
+  // Find min and max x and y coordinates
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  
+  current.forEach(element => {
+    minX = Math.min(minX, element[0]);
+    maxX = Math.max(maxX, element[0]);
+    minY = Math.min(minY, element[1]);
+    maxY = Math.max(maxY, element[1]);
+  });
+  
+  // If width and height are both 1 (2x2 grid), it's a square
+  return (maxX - minX === 1) && (maxY - minY === 1) && current.length === 4;
 }
 document.addEventListener("keydown", (e) => {
   if (e.key == "ArrowLeft") {
