@@ -8,8 +8,9 @@ export let colors = [
   "darkblue",
 ];
 export let board = document.querySelector(".tetris-board");
-export let startPosition = [0, 3];
-export let currentPosition = [0, 3];
+
+export const startX = 3;
+export const startY = 0;
 
 export const variables = {
   startTime: 0,
