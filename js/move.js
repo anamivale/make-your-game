@@ -1,11 +1,9 @@
 import { animationFrameId, update } from "./main.js";
 import { shapes } from "./shapes.js";
-import { colors, variables } from "./variables.js";
+import { colors, startX, startY, variables } from "./variables.js";
 
 let lives = 3;
 
-const startX = 3;
-const startY = 0;
 document.querySelector(".live-count").textContent = lives;
 
 let random = Math.floor(Math.random() * shapes.length);
@@ -133,10 +131,14 @@ function spawnNewTetro() {
       document.querySelector(".live-count").textContent = lives;
 
       if (lives == 0) {
+        variables.paused = true;
         cancelAnimationFrame(animationFrameId);
+        variables.startTime = null;
+        variables.elapsedTime = 0;
+        alert("Game Over! Press 'R' to restart.");
         return;
       } else {
-        restartGame();
+        restartGame(false);
       }
     }
   }
@@ -146,7 +148,7 @@ function spawnNewTetro() {
   draw();
 }
 
-export function restartGame() {
+export function restartGame(resetTime = true) {
   // Clear the game board
   document.querySelectorAll(".cell").forEach((cell) => {
     cell.style.backgroundColor = "";
@@ -156,9 +158,13 @@ export function restartGame() {
   // Reset game state
   gameOver = false;
   variables.paused = false;
-  variables.elapsedTime = 0;
 
-  variables.lastTime = performance.now();
+  if (resetTime || lives == 0) {
+    variables.elapsedTime = 0;
+    variables.startTime = performance.now();
+    variables.lastTime = performance.now(); 
+    document.querySelector(".time-diff").textContent = "00:00";
+  }
 
   // Spawn a new tetromino
   spawnNewTetro();
@@ -171,47 +177,47 @@ export function restartGame() {
   update();
 }
 
-// Replace your empty rotate function with this implementation
 export function rotate() {
   if (!variables.move) return;
-  
+
   // Save current position in case rotation is invalid
-  const originalPosition = current.map(element => [...element]);
-  
+  const originalPosition = current.map((element) => [...element]);
+
   // Check if it's a square tetromino (2x2 shape)
   const isSquare = isSquareTetromino();
-  
+
   // No need to rotate if it's a square
   if (isSquare) return;
-  
+
   // Undraw current piece
   undraw();
-  
+
   // Calculate the actual center of the tetromino
-  let sumX = 0, sumY = 0;
-  current.forEach(element => {
+  let sumX = 0,
+    sumY = 0;
+  current.forEach((element) => {
     sumX += element[0];
     sumY += element[1];
   });
-  
+
   // Find the geometric center (average position)
   const centerX = Math.round(sumX / current.length);
   const centerY = Math.round(sumY / current.length);
-  
+
   // Rotate each block around the center (90 degrees clockwise)
   current.forEach((element, index) => {
     // Translate to origin, rotate, translate back
     const x = element[0] - centerX;
     const y = element[1] - centerY;
-    
+
     // Rotate 90 degrees clockwise: (x,y) -> (y,-x)
     current[index] = [centerX + y, centerY - x];
   });
-  
+
   // Check if rotation is valid (not colliding with walls or other pieces)
   if (
     current.some(
-      element =>
+      (element) =>
         element[0] < 0 ||
         element[0] > 9 ||
         element[1] > 19 ||
@@ -222,7 +228,7 @@ export function rotate() {
     // If invalid, revert to original position
     current = originalPosition;
   }
-  
+
   // Draw piece in new position
   draw();
 }
@@ -231,19 +237,22 @@ export function rotate() {
 function isSquareTetromino() {
   // If we have 4 blocks (which all tetrominos do)
   if (current.length !== 4) return false;
-  
+
   // Find min and max x and y coordinates
-  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-  
-  current.forEach(element => {
+  let minX = Infinity,
+    maxX = -Infinity,
+    minY = Infinity,
+    maxY = -Infinity;
+
+  current.forEach((element) => {
     minX = Math.min(minX, element[0]);
     maxX = Math.max(maxX, element[0]);
     minY = Math.min(minY, element[1]);
     maxY = Math.max(maxY, element[1]);
   });
-  
+
   // If width and height are both 1 (2x2 grid), it's a square
-  return (maxX - minX === 1) && (maxY - minY === 1) && current.length === 4;
+  return maxX - minX === 1 && maxY - minY === 1 && current.length === 4;
 }
 document.addEventListener("keydown", (e) => {
   if (e.key == "ArrowLeft") {
@@ -255,13 +264,15 @@ document.addEventListener("keydown", (e) => {
   } else if (e.key == "ArrowUp") {
     rotate();
   } else if (e.key == "r" || e.key == "R") {
+    variables.paused = false;
+    variables.startTime = performance.now();
+    variables.elapsedTime = 0;
     lives = 3;
     document.querySelector(".live-count").textContent = lives;
     score = 0;
     scoreDisplay.textContent = score;
-    variables.startTime = Date.now();
 
-    restartGame();
+    restartGame(true);
   } else if (e.key == "p" || e.key == "P") {
     pause();
   } else if (e.key == "c" || e.key == "C") {
@@ -280,7 +291,7 @@ export function pause() {
 export function continueGame() {
   if (variables.paused) {
     variables.paused = false;
-    variables.move = true
+    variables.move = true;
     variables.lastTime = performance.now(); // Reset lastTime to avoid jump in elapsed time
     update();
   }

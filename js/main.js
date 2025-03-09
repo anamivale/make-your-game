@@ -30,13 +30,16 @@ export function update(time = 0) {
     addScore(0);
   }
 
-  // Convert elapsedTime to minutes and seconds
-  let totalSeconds = Math.floor(variables.elapsedTime / 1000);
+  UpdateTime(variables.elapsedTime);
+  animationFrameId = requestAnimationFrame(update);
+}
+
+export function UpdateTime(elapsedTime) {
+  let totalSeconds = Math.floor(elapsedTime / 1000);
   let minutes = Math.floor(totalSeconds / 60)
     .toString()
     .padStart(2, "0");
   let seconds = (totalSeconds % 60).toString().padStart(2, "0");
 
   timeDisplay.textContent = `${minutes}:${seconds}`;
-  animationFrameId = requestAnimationFrame(update);
 }

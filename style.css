@@ -1,6 +1,6 @@
 .container {
-  height: 500px;
-  width: 500px;
+  height: 700px;
+  width: 700px;
   border: 1px solid white;
   background-color: black;
   display: flex;
@@ -18,7 +18,7 @@
 .Tetris {
   display: flex;
   align-items: center;
-  justify-content: space-between;  /* Ensure proper spacing */
+  justify-content: space-around; /* Ensure proper spacing */
   padding: 5px;
   margin: 0 20px;
   width: 100%;
@@ -26,21 +26,21 @@
 
 .tetris-board {
   display: grid;
-  grid-template-columns: repeat(10, 20px);
-  grid-template-rows: repeat(20, 20px);
+  grid-template-columns: repeat(10, 25px);
+  grid-template-rows: repeat(20, 25px);
   gap: 1px;
-  width: 200px;  /* 10 columns * 20px each */
-  height: 400px; /* 20 rows * 20px each */
+  width: 300px; /* 10 columns * 20px each */
+  height: 600px; /* 20 rows * 20px each */
   margin: 20px;
-  border: 1px solid white;  /* optional */
-  z-index: 10;  /* Ensure it's above the sidebar if necessary */
+  /* border: 1px solid white;  */
+  z-index: 10; /* Ensure it's above the sidebar if necessary */
 }
 
 .cell {
-  width: 20px;
-  height: 20px;
-  background-color: #444;  /* Dark gray for visibility */
-  border: 1px solid gray;  /* Optional for visibility */
+  width: 25px;
+  height: 25px;
+  background-color: #444; /* Dark gray for visibility */
+  border: 1px solid gray; /* Optional for visibility */
 }
 
 .tetris-side-bar {
@@ -53,7 +53,7 @@
   justify-content: center;
   flex-direction: column;
   border: 1px solid gray;
-  z-index: 5;  /* Lower than the game board */
+  z-index: 5; /* Lower than the game board */
 }
 
 .controls {
@@ -72,4 +72,20 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+}
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  /* backdrop-filter: blur(5px); */
+}
+.hidden {
+  display: none;
 }
