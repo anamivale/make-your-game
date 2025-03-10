@@ -39,12 +39,10 @@
   display: grid;
   grid-template-columns: repeat(4, 25px);
   grid-template-rows: repeat(4, 25px);
-  gap: 1px;
-  width: 100px; /* 10 columns * 20px each */
-  height: 100px; /* 20 rows * 20px each */
+  gap: 2px;
   margin: 20px;
   /* border: 1px solid white;  */
-  z-index: 10; /* Ensure it's above the sidebar if necessary */
+  /* z-index: 10; Ensure it's above the sidebar if necessary */
 }
 
 .cell {

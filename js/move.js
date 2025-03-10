@@ -1,3 +1,4 @@
+import { drawNextShape } from "./index.js";
 import { animationFrameId, update } from "./main.js";
 import { shapes } from "./shapes.js";
 import { colors, startX, startY, variables } from "./variables.js";
@@ -6,18 +7,17 @@ let lives = 3;
 
 document.querySelector(".live-count").textContent = lives;
 
-let random = Math.floor(Math.random() * shapes.length);
-let current = shapes[random].map((block) => [
+variables.current = shapes[variables.random].map((block) => [
   block[0] + startX,
   block[1] + startY,
 ]);
-let color = colors[random];
+variables.color = colors[variables.random];
 
 export function move(direction) {
   if (!variables.move) return;
   if (direction === "down") {
     if (
-      current.some(
+      variables.current.some(
         (element) =>
           element[1] + 1 > 19 || isTaken([element[0], element[1] + 1])
       )
@@ -27,34 +27,34 @@ export function move(direction) {
     }
 
     undraw();
-    current.forEach((element, index) => {
-      current[index] = [element[0], element[1] + 1];
+    variables.current.forEach((element, index) => {
+      variables.current[index] = [element[0], element[1] + 1];
     });
     draw();
   }
 
   if (direction === "left") {
     if (
-      !current.some(
+      !variables.current.some(
         (element) => element[0] - 1 < 0 || isTaken([element[0] - 1, element[1]])
       )
     ) {
       undraw();
-      current.forEach((element, index) => {
-        current[index] = [element[0] - 1, element[1]];
+      variables.current.forEach((element, index) => {
+        variables.current[index] = [element[0] - 1, element[1]];
       });
       draw();
     }
   }
   if (direction === "right") {
     if (
-      !current.some(
+      !variables.current.some(
         (element) => element[0] + 1 > 9 || isTaken([element[0] + 1, element[1]])
       )
     ) {
       undraw();
-      current.forEach((element, index) => {
-        current[index] = [element[0] + 1, element[1]];
+      variables.current.forEach((element, index) => {
+        variables.current[index] = [element[0] + 1, element[1]];
       });
       draw();
       addScore(0);
@@ -63,19 +63,19 @@ export function move(direction) {
 }
 
 export function draw() {
-  current.forEach((element) => {
+  variables.current.forEach((element) => {
     const x = element[0];
     const y = element[1];
 
     const cel = document.querySelector(`.cell[data-x="${x}"][data-y="${y}"]`);
     if (cel) {
-      cel.style.backgroundColor = color;
+      cel.style.backgroundColor = variables.color;
     }
   });
 }
 
 export function undraw() {
-  current.forEach((element) => {
+  variables.current.forEach((element) => {
     const x = element[0];
     const y = element[1];
 
@@ -87,7 +87,7 @@ export function undraw() {
 }
 
 export function freeze() {
-  current.forEach((element) => {
+  variables.current.forEach((element) => {
     const x = element[0];
     const y = element[1];
 
@@ -115,15 +115,15 @@ let gameOver = false; // Track if game is over
 function spawnNewTetro() {
   if (gameOver) return; // Prevent multiple calls
 
-  let random = Math.floor(Math.random() * shapes.length);
-  let newShape = shapes[random].map((block) => [
+  variables.random = variables.nextRandomShape;
+  variables.current = shapes[variables.random].map((block) => [
     block[0] + startX,
     block[1] + startY,
   ]);
-  let newColor = colors[random];
+  variables.color = colors[variables.nextRandomShape];
 
   // Check if the new shape overlaps with existing frozen blocks
-  if (newShape.some((element) => isTaken(element))) {
+  if (variables.current.some((element) => isTaken(element))) {
     if (!gameOver) {
       gameOver = true;
       lives--;
@@ -143,9 +143,9 @@ function spawnNewTetro() {
     }
   }
 
-  current = newShape;
-  color = newColor;
+  variables.nextRandomShape = Math.floor(Math.random() * shapes.length);
   draw();
+  drawNextShape();
 }
 
 export function restartGame(resetTime = true) {
@@ -162,13 +162,24 @@ export function restartGame(resetTime = true) {
   if (resetTime || lives == 0) {
     variables.elapsedTime = 0;
     variables.startTime = performance.now();
-    variables.lastTime = performance.now(); 
+    variables.lastTime = performance.now();
     document.querySelector(".time-diff").textContent = "00:00";
   }
+  variables.nextRandomShape = Math.floor(Math.random() * shapes.length);
 
-  // Spawn a new tetromino
-  spawnNewTetro();
-  undraw();
+  // Generate a new current shape
+  variables.random = Math.floor(Math.random() * shapes.length);
+  variables.current = shapes[variables.random].map((block) => [
+    block[0] + startX,
+    block[1] + startY,
+  ]);
+  variables.color = colors[variables.random];
+
+  // Draw current shape
+  draw();
+
+  // Update the next shape preview
+  drawNextShape();
 
   // Restart animation frame
   if (animationFrameId) {
@@ -180,8 +191,8 @@ export function restartGame(resetTime = true) {
 export function rotate() {
   if (!variables.move) return;
 
-  // Save current position in case rotation is invalid
-  const originalPosition = current.map((element) => [...element]);
+  // Save variables.current position in case rotation is invalid
+  const originalPosition = variables.current.map((element) => [...element]);
 
   // Check if it's a square tetromino (2x2 shape)
   const isSquare = isSquareTetromino();
@@ -189,34 +200,34 @@ export function rotate() {
   // No need to rotate if it's a square
   if (isSquare) return;
 
-  // Undraw current piece
+  // Undraw variables.current piece
   undraw();
 
   // Calculate the actual center of the tetromino
   let sumX = 0,
     sumY = 0;
-  current.forEach((element) => {
+  variables.current.forEach((element) => {
     sumX += element[0];
     sumY += element[1];
   });
 
   // Find the geometric center (average position)
-  const centerX = Math.round(sumX / current.length);
-  const centerY = Math.round(sumY / current.length);
+  const centerX = Math.round(sumX / variables.current.length);
+  const centerY = Math.round(sumY / variables.current.length);
 
   // Rotate each block around the center (90 degrees clockwise)
-  current.forEach((element, index) => {
+  variables.current.forEach((element, index) => {
     // Translate to origin, rotate, translate back
     const x = element[0] - centerX;
     const y = element[1] - centerY;
 
     // Rotate 90 degrees clockwise: (x,y) -> (y,-x)
-    current[index] = [centerX + y, centerY - x];
+    variables.current[index] = [centerX + y, centerY - x];
   });
 
   // Check if rotation is valid (not colliding with walls or other pieces)
   if (
-    current.some(
+    variables.current.some(
       (element) =>
         element[0] < 0 ||
         element[0] > 9 ||
@@ -226,17 +237,17 @@ export function rotate() {
     )
   ) {
     // If invalid, revert to original position
-    current = originalPosition;
+    variables.current = originalPosition;
   }
 
   // Draw piece in new position
   draw();
 }
 
-// Helper function to identify if the current tetromino is a square
+// Helper function to identify if the variables.current tetromino is a square
 function isSquareTetromino() {
   // If we have 4 blocks (which all tetrominos do)
-  if (current.length !== 4) return false;
+  if (variables.current.length !== 4) return false;
 
   // Find min and max x and y coordinates
   let minX = Infinity,
@@ -244,7 +255,7 @@ function isSquareTetromino() {
     minY = Infinity,
     maxY = -Infinity;
 
-  current.forEach((element) => {
+  variables.current.forEach((element) => {
     minX = Math.min(minX, element[0]);
     maxX = Math.max(maxX, element[0]);
     minY = Math.min(minY, element[1]);
@@ -252,7 +263,9 @@ function isSquareTetromino() {
   });
 
   // If width and height are both 1 (2x2 grid), it's a square
-  return maxX - minX === 1 && maxY - minY === 1 && current.length === 4;
+  return (
+    maxX - minX === 1 && maxY - minY === 1 && variables.current.length === 4
+  );
 }
 document.addEventListener("keydown", (e) => {
   if (e.key == "ArrowLeft") {

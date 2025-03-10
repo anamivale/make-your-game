@@ -1,3 +1,5 @@
+import { shapes } from "./shapes.js";
+
 export let colors = [
   "red",
   "blue",
@@ -18,4 +20,8 @@ export const variables = {
   lastTime: 0,
   elapsedTime: 0,
   move: true,
+  current: [],
+  nextRandomShape: 0,
+  color: "",
+  random: 0,
 };
