@@ -25,6 +25,21 @@
               <p>time: <span class="time-diff"></span></p>
             </div>
           </div>
+        <div id="gameOverModal" class="modal">
+          <div class="modal-content">
+            <h2>Game Over</h2>
+            <p>Your score: <span id="finalScore">0</span></p>
+            <button onclick="restartGame()">Restart</button>
+          </div>
+        </div>
+
+        <div id="gamePausedModal" class="modal">
+          <div class="modal-content">
+            <h2>Game Paused</h2>
+            <button onclick="resumeGame()">Resume</button>
+          </div>
+        </div>
+
           <div class="controls">
             <div class="x-axis">
               <p class="arrowleft">&larr; left</p>
