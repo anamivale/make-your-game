@@ -277,7 +277,7 @@ document.addEventListener("keydown", (e) => {
   } else if (e.key == "ArrowUp") {
     rotate();
   } else if (e.key == " ") {
-    hardDrop(); // Call hardDrop() when Escape is pressed
+    hardDrop(); 
   } else if (e.key == "r" || e.key == "R") {
     variables.paused = false;
     variables.startTime = performance.now();
@@ -366,30 +366,7 @@ export function checkLines() {
     addScore(linesCleared);
   }
 }
-//  function to implement the hard drop feature
-// export function hardDrop() {
-//   if (!variables.move) return;
-  
-//   // Keep moving down until collision
-//   let dropDistance = 0;
-//   while (!variables.current.some(
-//     (element) => 
-//       element[1] + 1 > 19 || isTaken([element[0], element[1] + 1])
-//   )) {
-//     undraw();
-//     variables.current.forEach((element, index) => {
-//       variables.current[index] = [element[0], element[1] + 1];
-//     });
-//     dropDistance++;
-//   }
-  
-//   draw();
-//   // Add bonus points for hard drop (optional)
-//   addScore(0);
-  
-//   // Freeze the piece immediately
-//   freeze();
-// }
+
 export function hardDrop() {
   if (!variables.move) return;
 
@@ -411,6 +388,5 @@ export function hardDrop() {
     draw();
   }
 
-  // Freeze the tetromino in its final position
   freeze();
 }
