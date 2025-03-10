@@ -101,20 +101,62 @@
 }
 
 .modal-content {
-  background: white;
-  padding: 20px;
-  border-radius: 10px;
+  background: transparent;
+  color: white;
   text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+  border: none;
+  padding: 20px;
 }
 
-.modal-content button {
+#gamePausedModal .modal-content h2 {
+  font-size: 32px;
+}
+
+#gamePausedModal .modal-content h3 {
+  font-size: 20px;
+  margin-top: 10px;
+  font-weight: normal;
+}
+
+/* .modal-content button {
   margin-top: 10px;
   padding: 10px 20px;
   background: #ee5e4b;
-  color: white;
+  color: rgb(12, 12, 12);
   border: none;
   cursor: pointer;
+} */
+#gameOverModal .modal-content {
+  background: transparent;
+  color: white;
+  text-align: center;
+  font-size: 28px;
+  font-weight: bold;
+  border: none;
+  padding: 20px;
 }
+
+#gameOverModal .modal-content h2 {
+  font-size: 40px;
+  color: red; /* Makes it stand out */
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+#gameOverModal .modal-content p {
+  font-size: 22px;
+  margin-top: 5px;
+}
+
+#gameOverModal .modal-content #finalScore {
+  font-weight: bold;
+  font-size: 26px;
+  color: yellow; /* Highlight the score */
+}
+
+
 
 .modal-content button:hover {
   background: #e02a21;
