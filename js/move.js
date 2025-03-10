@@ -274,8 +274,11 @@ document.addEventListener("keydown", (e) => {
 
     restartGame(true);
   } else if (e.key == "p" || e.key == "P") {
+    document.getElementById("gamePausedModal").style.display = "flex"
     pause();
   } else if (e.key == "c" || e.key == "C") {
+    document.getElementById("gamePausedModal").style.display = "none"
+
     continueGame();
   }
 });
