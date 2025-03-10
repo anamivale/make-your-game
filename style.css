@@ -35,6 +35,17 @@
   /* border: 1px solid white;  */
   z-index: 10; /* Ensure it's above the sidebar if necessary */
 }
+.nextshape {
+  display: grid;
+  grid-template-columns: repeat(4, 25px);
+  grid-template-rows: repeat(4, 25px);
+  gap: 1px;
+  width: 100px; /* 10 columns * 20px each */
+  height: 100px; /* 20 rows * 20px each */
+  margin: 20px;
+  /* border: 1px solid white;  */
+  z-index: 10; /* Ensure it's above the sidebar if necessary */
+}
 
 .cell {
   width: 25px;
@@ -48,7 +59,6 @@
   background-color: black;
   color: white;
   width: 209px;
-  height: 419px;
   align-items: center;
   justify-content: center;
   flex-direction: column;

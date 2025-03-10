@@ -1,11 +1,12 @@
-import { creatBoard } from "./index.js";
+import { creatBoard, createNextShape } from "./index.js";
 import { addScore, draw, move, restartGame, rotate } from "./move.js";
 import { variables } from "./variables.js";
 export let animationFrameId;
 let dropInterval = 500;
 export let dropCounter = 0;
 let timeDisplay = document.querySelector(".time-diff");
-
+;
+console.log(createNextShape());
 creatBoard();
 
 document.querySelector(".start").addEventListener("click", () => {
