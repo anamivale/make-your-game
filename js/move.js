@@ -276,6 +276,8 @@ document.addEventListener("keydown", (e) => {
     move("right");
   } else if (e.key == "ArrowUp") {
     rotate();
+  } else if (e.key == " ") {
+    hardDrop(); // Call hardDrop() when Escape is pressed
   } else if (e.key == "r" || e.key == "R") {
     variables.paused = false;
     variables.startTime = performance.now();
@@ -287,11 +289,10 @@ document.addEventListener("keydown", (e) => {
 
     restartGame(true);
   } else if (e.key == "p" || e.key == "P") {
-    document.getElementById("gamePausedModal").style.display = "flex"
+    document.getElementById("gamePausedModal").style.display = "flex";
     pause();
   } else if (e.key == "c" || e.key == "C") {
-    document.getElementById("gamePausedModal").style.display = "none"
-
+    document.getElementById("gamePausedModal").style.display = "none";
     continueGame();
   }
 });
@@ -364,4 +365,52 @@ export function checkLines() {
   if (linesCleared > 0) {
     addScore(linesCleared);
   }
+}
+//  function to implement the hard drop feature
+// export function hardDrop() {
+//   if (!variables.move) return;
+  
+//   // Keep moving down until collision
+//   let dropDistance = 0;
+//   while (!variables.current.some(
+//     (element) => 
+//       element[1] + 1 > 19 || isTaken([element[0], element[1] + 1])
+//   )) {
+//     undraw();
+//     variables.current.forEach((element, index) => {
+//       variables.current[index] = [element[0], element[1] + 1];
+//     });
+//     dropDistance++;
+//   }
+  
+//   draw();
+//   // Add bonus points for hard drop (optional)
+//   addScore(0);
+  
+//   // Freeze the piece immediately
+//   freeze();
+// }
+export function hardDrop() {
+  if (!variables.move) return;
+
+  // Move the tetromino down as far as possible
+  while (true) {
+    if (
+      variables.current.some(
+        (element) =>
+          element[1] + 1 > 19 || isTaken([element[0], element[1] + 1])
+      )
+    ) {
+      break; // Stop if the tetromino can't move down further
+    }
+
+    undraw();
+    variables.current.forEach((element, index) => {
+      variables.current[index] = [element[0], element[1] + 1];
+    });
+    draw();
+  }
+
+  // Freeze the tetromino in its final position
+  freeze();
 }
