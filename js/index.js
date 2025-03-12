@@ -1,7 +1,7 @@
-import { update } from "./main.js";
-import { mergeShape, moveShape } from "./move.js";
+import { startGame, update } from "./main.js";
+import { checkCollision, mergeShape, moveShape, rotateShape } from "./move.js";
 import { shapes } from "./shapes.js";
-import { gameState } from "./variables.js";
+import { CENTER, COLORS, gameState } from "./variables.js";
 
 export function handleInput(e) {
   if (gameState.state === 2 && e.key !== " ") {
@@ -65,7 +65,6 @@ export function setupEventListeners() {
   setupButtonListeners();
 }
 
-
 /**
  * Adds event listeners for game control buttons (resume, restart, quit).
  */
@@ -73,9 +72,8 @@ export function setupButtonListeners() {
   const resumeBtn = document.getElementById("resume-button");
   const restartBtn = document.getElementById("restart-btn");
   const quitBtn = document.getElementById("quit");
-  // const restart = document.getElementById("restart");
+  const restart = document.getElementById("restart");
   // const quit = document.getElementById("quit");
-  
 
   resumeBtn.addEventListener("click", () => {
     gameState.state = 1;
@@ -86,23 +84,16 @@ export function setupButtonListeners() {
   });
 
   restartBtn.addEventListener("click", () => {
-    togglePauseMenu(false);
+    gameOverMenu(false);
     startGame();
   });
 
   quitBtn.addEventListener("click", handleQuit);
-  // quit.addEventListener("click", handleQuit);
 
-  // restart.addEventListener("click", () => {
-  //   const scoreboard = document.getElementById("scores");
-  //   scoreboard.classList.toggle("hidden", true);
-  //   startGame();
-  // });
-
-
-
+  restart.addEventListener("click", () => {
+    startGame();
+  });
 }
-
 
 /**
  * Handles the quit button click.
@@ -113,7 +104,6 @@ function handleQuit() {
     window.location.reload();
   }
 }
-
 
 export function getRandomShape() {
   const randomShape = Math.floor(Math.random() * shapes.length);
@@ -127,7 +117,6 @@ export function getRandomShape() {
     rotation: 0,
   };
 }
-
 
 export function updateTimer(currentTime) {
   if (!gameState.lastTimerUpdate) gameState.lastTimerUpdate = currentTime;
@@ -166,4 +155,12 @@ export function gameOverMenu(show) {
     ? `Game Over! High Score ${gameState.score}`
     : "Game Restarted!";
   gameOver.classList.toggle("hidden", !show);
+}
+
+export function updateScore() {
+  let basePoints = 10;
+
+  const linePoints = basePoints * gameState.linesCleared;
+  gameState.score += linePoints;
+  gameState.lines += gameState.linesCleared;
 }

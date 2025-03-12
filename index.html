@@ -11,7 +11,7 @@
   <body>
     <div class="container">
       <div class="title">Tetris Game</div>
-      <button class="start" >start</button>
+      <button class="start">start</button>
 
       <div class="Tetris">
         <div class="tetris-board" id="tetris-board"></div>
@@ -19,29 +19,35 @@
           <div class="progress">
             <p>lives <span class="live-count" id="lives">3</span></p>
             <div class="display-score">
-              <p class="score">Score: <span class="score-count" id="score">0</span></p>
+              <p class="score">
+                Score: <span class="score-count" id="score">0</span>
+              </p>
             </div>
             <p id="lines">0</p>
             <div class="time">
-              <p>time: <span class="time-diff" id="minutes">00</span> :<span id="seconds">00</span></p>
+              <p>
+                time: <span class="time-diff" id="minutes">00</span> :<span
+                  id="seconds"
+                  >00</span
+                >
+              </p>
             </div>
           </div>
-        <div id="gameOverModal" class="modal hidden">
-          <div class="modal-content">
-            <h2>Game Over</h2>
-            <p>Your score: <span id="gametext">0</span></p>
-            <button id="restart-btn">Restart</button>
-            <button id="quit">Quit</button>
+          <div id="gameOverModal" class="modal hidden">
+            <div class="modal-content">
+              <h2>Game Over</h2>
+              <p>Your score: <span id="gametext">0</span></p>
+              <button id="restart-btn">Restart</button>
+              <button id="quit">Quit</button>
+            </div>
           </div>
-        </div>
 
-        <div id="gamePausedModal" class="modal hidden">
-          <div class="modal-content">
-            <buttton id="resume-button">Continue</buttton>
-            <button id="restart-btn ">Restart</button>
-
+          <div id="gamePausedModal" class="modal hidden">
+            <div class="modal-content">
+              <buttton id="resume-button">Continue</buttton> <br />
+              <button id="restart">Restart</button>
+            </div>
           </div>
-        </div>
 
           <div class="controls">
             <div class="x-axis">
@@ -54,8 +60,7 @@
             </div>
 
             <p class="restart">R:restart</p>
-            <p class="pause-control">p:pause</p>
-            <p class="continue-control">c:continue</p>
+            <p class="pause-control">p:pause/continue</p>
           </div>
           <div class="nextshape" id="tetris-next"></div>
           <div class="pause-menue modal hidden">

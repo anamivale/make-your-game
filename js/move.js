@@ -1,5 +1,6 @@
+import { gameOverMenu, updateLivesDisplay, updateScore } from "./index.js";
 import { createShape } from "./main.js";
-import { gameState } from "./variables.js";
+import { BOARD_HEIGHT, BOARD_WIDTH, gameState } from "./variables.js";
 
 export function rotateShape() {
   const originalShape = gameState.currentShape.shape;
@@ -97,42 +98,9 @@ function gameOver() {
     gameState.state = 2;
     gameState.timerRunning = false;
     cancelAnimationFrame(gameState.animationId);
-
-    const storyModal = document.getElementById("story-modal");
-    const storyText = document.getElementById("story-text");
-    storyText.innerText = TetrisStory.messages.gameOver;
-    storyModal.classList.remove("hidden");
-    document.getElementById("story-close").onclick = () => {
-      storyModal.classList.add("hidden");
       gameOverMenu(true);
-    };
+    
   } else {
-
-    const lostLifeMessages = TetrisStory.messages.lostLife;
-    const randomMessage =
-      lostLifeMessages[Math.floor(Math.random() * lostLifeMessages.length)];
-
-    const storyModal = document.getElementById("story-modal");
-    const storyText = document.getElementById("story-text");
-
-    console.log(gameState.state)
-    let wasRunning = gameState.state === 1;
-    if (wasRunning) {
-      gameState.state = 0;
-      gameState.timerRunning = false;
-    }
-
-    storyText.innerText = randomMessage;
-    storyModal.classList.remove("hidden");
-
-    document.getElementById("story-close").onclick = () => {
-      storyModal.classList.add("hidden");
-      if (wasRunning) {
-        gameState.state = 1;
-        gameState.timerRunning = true;
-      }
-    };
-
     gameState.occupiedBlocks = Array(BOARD_HEIGHT)
       .fill()
       .map(() => Array(BOARD_WIDTH).fill(0));

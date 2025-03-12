@@ -1,4 +1,5 @@
-import { getRandomShape, setupEventListeners, togglePauseMenu, updateLivesDisplay } from "./index.js";
+import { getRandomShape, setupEventListeners, togglePauseMenu, updateLivesDisplay, updateTimer } from "./index.js";
+import { moveShape } from "./move.js";
 import { createBoard, createEmptyBoard, createShapes } from "./shapes.js";
 import { FRAME_TIME, GAME_SPEED, STARTING_LIVES, gameState } from "./variables.js";
 
