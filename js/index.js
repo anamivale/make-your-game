@@ -73,7 +73,6 @@ export function setupButtonListeners() {
   const restartBtn = document.getElementById("restart-btn");
   const quitBtn = document.getElementById("quit");
   const restart = document.getElementById("restart");
-  // const quit = document.getElementById("quit");
 
   resumeBtn.addEventListener("click", () => {
     gameState.state = 1;
@@ -164,4 +163,5 @@ export function updateScore() {
   gameState.score += linePoints;
   gameState.lines += gameState.linesCleared;
   document.getElementById("score").textContent = gameState.score;
+  document.getElementById("lines").textContent =gameState.lines
 }
