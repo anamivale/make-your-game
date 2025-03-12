@@ -163,4 +163,5 @@ export function updateScore() {
   const linePoints = basePoints * gameState.linesCleared;
   gameState.score += linePoints;
   gameState.lines += gameState.linesCleared;
+  document.getElementById("score").textContent = gameState.score;
 }
