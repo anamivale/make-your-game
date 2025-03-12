@@ -1,80 +1,169 @@
-import { draw } from "./move.js";
+import { update } from "./main.js";
+import { mergeShape, moveShape } from "./move.js";
 import { shapes } from "./shapes.js";
-import { board, colors, variables } from "./variables.js";
+import { gameState } from "./variables.js";
 
-export function creatBoard() {
-  let width = 10;
-  let height = 20;
-
-  for (let i = 0; i < height; i++) {
-    for (let j = 0; j < width; j++) {
-      let cel = document.createElement("div");
-      cel.dataset.x = j;
-      cel.dataset.y = i;
-      cel.classList.add("cell");
-      board.appendChild(cel);
-    }
+export function handleInput(e) {
+  if (gameState.state === 2 && e.key !== " ") {
+    return;
   }
-}
-
-export function initGame() {
-  variables.nextRandomShape = Math.floor(Math.random() * shapes.length);
-  // Start with an initial current shape
-  variables.random = Math.floor(Math.random() * shapes.length);
-  variables.current = shapes[variables.random].map((block) => [
-    block[0] + 4,
-    block[1] + 0,
-  ]);
-  variables.color = colors[variables.random];
-  draw();
-  drawNextShape();
-}
-
-export function drawNextShape() {
-  // Clear the previous next shape preview
-  const previewContainer = document.querySelector(".nextshape");
-  if (!previewContainer) {
-    console.error("Next piece preview container not found!");
+  if (e.key === "Enter" && gameState.state === 3) {
+    startGame();
     return;
   }
 
-  previewContainer.innerHTML = "";
-
-  // Create a small grid for the preview
-  const previewSize = 4;
-  for (let y = 0; y < previewSize; y++) {
-    for (let x = 0; x < previewSize; x++) {
-      const cell = document.createElement("div");
-      cell.classList.add("preview-cell");
-      cell.dataset.previewX = x;
-      cell.dataset.previewY = y;
-      previewContainer.appendChild(cell);
+  if (e.key === "p") {
+    e.preventDefault();
+    if (gameState.state === 1) {
+      gameState.state = 0;
+      gameState.timerRunning = false;
+      togglePauseMenu(true);
+    } else if (gameState.state === 0) {
+      gameState.state = 1;
+      gameState.timerRunning = true;
+      togglePauseMenu(false);
+      gameState.lastTimerUpdate = 0;
+      update();
     }
+    return;
   }
 
-  // Get the next shape
-  const nextShape = shapes[variables.nextRandomShape];
-  const nextColor = colors[variables.nextRandomShape];
+  if (gameState.state !== 1) return;
 
-  // Calculate offsets to center the shape in the preview
-  let minX = Math.min(...nextShape.map((block) => block[0]));
-  let maxX = Math.max(...nextShape.map((block) => block[0]));
-  let minY = Math.min(...nextShape.map((block) => block[1]));
-  let maxY = Math.max(...nextShape.map((block) => block[1]));
+  e.preventDefault();
+  switch (e.key) {
+    case "ArrowLeft":
+      gameState.direction = "left";
+      moveShape();
+      break;
+    case "ArrowRight":
+      gameState.direction = "right";
+      moveShape();
+      break;
+    case "ArrowDown":
+      gameState.direction = "down";
+      moveShape();
+      break;
+    case "ArrowUp":
+      rotateShape();
+      break;
+    case " ":
+      while (!checkCollision()) {
+        gameState.currentShape.location[1]++;
+      }
+      gameState.currentShape.location[1]--;
+      mergeShape();
+      break;
+  }
+}
 
-  // Center the shape in the preview area
-  const offsetX = Math.floor((previewSize - (maxX - minX + 1)) / 2) - minX;
-  const offsetY = Math.floor((previewSize - (maxY - minY + 1)) / 2) - minY;
+/**
+ * Sets up event listeners for keyboard and visibility changes.
+ */
+export function setupEventListeners() {
+  document.addEventListener("keydown", handleInput);
+  setupButtonListeners();
+}
 
-  // Draw each block of the next shape
-  nextShape.forEach((block) => {
-    const x = block[0] + offsetX;
-    const y = block[1] + offsetY;
-    const cell = document.querySelector(
-      `.preview-cell[data-preview-x="${x}"][data-preview-y="${y}"]`
-    );
-    if (cell) {
-      cell.style.backgroundColor = nextColor;
-    }
+
+/**
+ * Adds event listeners for game control buttons (resume, restart, quit).
+ */
+export function setupButtonListeners() {
+  const resumeBtn = document.getElementById("resume-button");
+  const restartBtn = document.getElementById("restart-btn");
+  const quitBtn = document.getElementById("quit");
+  // const restart = document.getElementById("restart");
+  // const quit = document.getElementById("quit");
+  
+
+  resumeBtn.addEventListener("click", () => {
+    gameState.state = 1;
+    gameState.timerRunning = true;
+    togglePauseMenu(false);
+    gameState.lastTimerUpdate = 0;
+    update();
   });
+
+  restartBtn.addEventListener("click", () => {
+    togglePauseMenu(false);
+    startGame();
+  });
+
+  quitBtn.addEventListener("click", handleQuit);
+  // quit.addEventListener("click", handleQuit);
+
+  // restart.addEventListener("click", () => {
+  //   const scoreboard = document.getElementById("scores");
+  //   scoreboard.classList.toggle("hidden", true);
+  //   startGame();
+  // });
+
+
+
+}
+
+
+/**
+ * Handles the quit button click.
+ * Asks for confirmation before reloading the page.
+ */
+function handleQuit() {
+  if (confirm("Are you sure you want to quit the game")) {
+    window.location.reload();
+  }
+}
+
+
+export function getRandomShape() {
+  const randomShape = Math.floor(Math.random() * shapes.length);
+  const randomColor = randomShape;
+  const shape = JSON.parse(JSON.stringify(shapes[randomShape]));
+  return {
+    index: randomShape,
+    shape,
+    color: COLORS[randomColor],
+    location: [CENTER, 0],
+    rotation: 0,
+  };
+}
+
+
+export function updateTimer(currentTime) {
+  if (!gameState.lastTimerUpdate) gameState.lastTimerUpdate = currentTime;
+
+  if (currentTime - gameState.lastTimerUpdate >= 1000) {
+    gameState.timeElapsed++;
+
+    const minutes = Math.floor(gameState.timeElapsed / 60);
+    const seconds = gameState.timeElapsed % 60;
+
+    document.getElementById("minutes").textContent = minutes
+      .toString()
+      .padStart(2, "0");
+    document.getElementById("seconds").textContent = seconds
+      .toString()
+      .padStart(2, "0");
+
+    gameState.lastTimerUpdate = currentTime;
+  }
+}
+
+export function updateLivesDisplay() {
+  const livesDisplay = document.getElementById("lives");
+  livesDisplay.textContent = gameState.lives;
+}
+
+export function togglePauseMenu(show) {
+  const pauseMenu = document.getElementById("gamePausedModal");
+  pauseMenu.classList.toggle("hidden", !show);
+}
+
+export function gameOverMenu(show) {
+  const gameOver = document.getElementById("gameOverModal");
+  let overtext = document.getElementById("gametext");
+  overtext.textContent = show
+    ? `Game Over! High Score ${gameState.score}`
+    : "Game Restarted!";
+  gameOver.classList.toggle("hidden", !show);
 }

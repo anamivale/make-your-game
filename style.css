@@ -48,7 +48,13 @@
 .cell {
   width: 25px;
   height: 25px;
-  background-color: #444; /* Dark gray for visibility */
+  background-color: #000; /* Dark gray for visibility */
+  border: 1px solid gray; /* Optional for visibility */
+}
+.preview-cell {
+  width: 25px;
+  height: 25px;
+  background-color: #000; /* Dark gray for visibility */
   border: 1px solid gray; /* Optional for visibility */
 }
 
