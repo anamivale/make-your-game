@@ -1,7 +1,18 @@
-import { getRandomShape, setupEventListeners, togglePauseMenu, updateLivesDisplay, updateTimer } from "./index.js";
+import {
+  getRandomShape,
+  setupEventListeners,
+  togglePauseMenu,
+  updateLivesDisplay,
+  updateTimer,
+} from "./index.js";
 import { moveShape } from "./move.js";
 import { createBoard, createEmptyBoard, createShapes } from "./shapes.js";
-import { FRAME_TIME, GAME_SPEED, STARTING_LIVES, gameState } from "./variables.js";
+import {
+  FRAME_TIME,
+  GAME_SPEED,
+  STARTING_LIVES,
+  gameState,
+} from "./variables.js";
 
 export function createShape() {
   if (!gameState.nextShape) {
@@ -120,11 +131,10 @@ export function startGame() {
   document.getElementById("lines").textContent = gameState.lines;
   document.getElementById("minutes").textContent = "00";
   document.getElementById("seconds").textContent = "00";
-  // document.getElementById("start").textContent = "Restart";
   updateLivesDisplay();
 
   createBoard();
-  createShapes()
+  createShapes();
   createShape();
 
   let wasRunning = gameState.state === 1;
@@ -132,18 +142,20 @@ export function startGame() {
     gameState.state = 0;
     gameState.timerRunning = false;
   }
- 
+
+  gameState.state = 1;
+  gameState.timerRunning = true;
+
   gameState.lastTime = 0;
   gameState.dropCounter = 0;
   update();
 }
 setupEventListeners();
 
-
-
 document.addEventListener("DOMContentLoaded", () => {
   const startButton = document.querySelector(".start");
   startButton.addEventListener("click", () => {
+    document.querySelector(".start").textContent = "restart"
     startGame();
   });
 });
