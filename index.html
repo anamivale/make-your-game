@@ -12,52 +12,41 @@
       <div class="game-container" id="game-container">
         <button id="start" class="menu-button">start</button>
 
-      <div class="Tetris">
-        <div class="tetris-board"></div>
-        <div class="tetris-side-bar">
-          <div class="progress">
-            <p>lives <span class="live-count">3</span></p>
-            <div class="display-score">
-              <p class="score">Score: <span class="score-count">0</span></p>
-            </div>
-            <div class="time">
-              <p>time: <span class="time-diff"></span></p>
-            </div>
-          </div>
-        <div id="gameOverModal" class="modal hidden">
-          <div class="modal-content">
-            <h2>Game Over</h2>
-            <p>Your score: <span id="finalScore">0</span></p>
-            <button onclick="restartGame()">Restart</button>
-          </div>
+        <!-- Game cells will be created by JavaScript -->
+        <div class="game-over" id="game-over">
+          <h2>Game Over</h2>
+          <button class="menu-button" id="restart-button">Restart</button>
         </div>
-
-        <div id="gamePausedModal" class="modal hidden">
-          <div class="modal-content">
-            <h2>Game Paused</h2>
-            <h3>Click C to continue</h3>
-            <!-- <button onclick="resumeGame()">Resume</button> -->
-          </div>
+        <div class="pause-menu" id="pause-menu">
+          <h2>Paused</h2>
+          <button class="menu-button" id="continue-button">Continue</button>
+          <button class="menu-button" id="new-game-button">Restart</button>
         </div>
-
-          <div class="controls">
-            <div class="x-axis">
-              <p class="arrowleft">&larr; left</p>
-              <p class="arrowright">&rarr; right</p>
-            </div>
-            <div class="y-axis">
-              <p class="rotate">&uarr; rotate</p>
-              <p class="arrowdown">&darr; down</p>
-            </div>
-
-            <p class="restart">R:restart</p>
-            <p class="pause-control">p:pause</p>
-            <p class="continue-control">c:continue</p>
+      </div>
+      <div class="side-panel">
+        <div class="next-piece" id="next-piece">
+          <!-- Next piece preview will be created by JavaScript -->
+        </div>
+        <div class="stats">
+          <div class="game-info">
+            <span>Score:</span>
+            <span id="score">0</span>
           </div>
-          <div class="nextshape"></div>
-          <div class="pause-menue modal hidden">
-            <p class="pause">pause</p>
-            <p class="continue">continue</p>
+          <div class="game-info">
+            <span>Level:</span>
+            <span id="level">1</span>
+          </div>
+          <div class="game-info">
+            <span>Lines:</span>
+            <span id="lines">0</span>
+          </div>
+          <div class="game-info">
+            <span>Lives:</span>
+            <span id="lives">3</span>
+          </div>
+          <div class="game-info">
+            <span>Time:</span>
+            <span id="timer">00:00</span>
           </div>
         </div>
         <div>
@@ -71,6 +60,6 @@
       </div>
     </div>
 
-    <script type="module" src="main.js"></script>
+    <script type="module" src="js/main.js"></script>
   </body>
 </html>
