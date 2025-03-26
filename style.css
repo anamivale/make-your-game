@@ -1,167 +1,102 @@
-.container {
-  height: 700px;
-  width: 700px;
-  border: 1px solid white;
-  background-color: black;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #111;
+  color: #fff;
+  font-family: "Arial", sans-serif;
   display: flex;
-  align-items: center;
-  color: white;
-  flex-direction: column;
-}
-
-.title {
-  margin-top: 10px;
-  font-size: 20px;
-  font-weight: 900;
-}
-
-.Tetris {
-  display: flex;
-  align-items: center;
-  justify-content: space-around; /* Ensure proper spacing */
-  padding: 5px;
-  margin: 0 20px;
-  width: 100%;
-}
-
-.tetris-board {
-  display: grid;
-  grid-template-columns: repeat(10, 25px);
-  grid-template-rows: repeat(20, 25px);
-  gap: 1px;
-  width: 300px; /* 10 columns * 20px each */
-  height: 600px; /* 20 rows * 20px each */
-  margin: 20px;
-  /* border: 1px solid white;  */
-  z-index: 10; /* Ensure it's above the sidebar if necessary */
-}
-.nextshape {
-  display: grid;
-  grid-template-columns: repeat(4, 25px);
-  grid-template-rows: repeat(4, 25px);
-  gap: 2px;
-  margin: 20px;
-  /* border: 1px solid white;  */
-  /* z-index: 10; Ensure it's above the sidebar if necessary */
-}
-
-.cell {
-  width: 25px;
-  height: 25px;
-  background-color: #000; /* Dark gray for visibility */
-  border: 1px solid gray; /* Optional for visibility */
-}
-.preview-cell {
-  width: 25px;
-  height: 25px;
-  background-color: #000; /* Dark gray for visibility */
-  border: 1px solid gray; /* Optional for visibility */
-}
-
-.tetris-side-bar {
-  display: flex;
-  background-color: black;
-  color: white;
-  width: 209px;
-  align-items: center;
   justify-content: center;
-  flex-direction: column;
-  border: 1px solid gray;
-  z-index: 5; /* Lower than the game board */
-}
-
-.controls {
-  display: flex;
-  flex-wrap: wrap;
-  border: 1px solid gray;
-  gap: 1;
-  margin: 5px;
-  justify-content: space-between;
-}
-
-.pause-menue {
-  border: 1px solid gray;
-  width: 197px;
-  margin: 5px;
-  display: flex;
-  flex-direction: column;
   align-items: center;
+  height: 100vh;
+  overflow: hidden;
 }
-.modal {
-  position: fixed;
+
+.container {
+  display: flex;
+  gap: 20px;
+}
+
+.game-container {
+  position: relative;
+  border: 2px solid #444;
+  background-color: #000;
+}
+
+.side-panel {
+  width: 150px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.next-piece {
+  position: relative;
+  border: 2px solid #444;
+  background-color: #111;
+  height: 100px;
+}
+
+.stats {
+  border: 2px solid #444;
+  background-color: #111;
+  padding: 10px;
+}
+
+.game-over,
+.pause-menu {
+  position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background-color: rgba(0, 0, 0, 0.85);
+  background-color: rgba(0, 0, 0, 0.8);
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
-  z-index: 1000;
-  /* backdrop-filter: blur(5px); */
-}
-.hidden {
-  display: none;
+  z-index: 10;
+  visibility: hidden;
 }
 
-.modal-content {
-  background: transparent;
-  color: white;
-  text-align: center;
-  font-size: 24px;
-  font-weight: bold;
+.menu-button {
+  background-color: #555;
   border: none;
-  padding: 20px;
-}
-
-#gamePausedModal .modal-content h2 {
-  font-size: 32px;
-}
-
-#gamePausedModal .modal-content h3 {
-  font-size: 20px;
-  margin-top: 10px;
-  font-weight: normal;
-}
-
-/* .modal-content button {
-  margin-top: 10px;
+  color: white;
   padding: 10px 20px;
-  background: #ee5e4b;
-  color: rgb(12, 12, 12);
-  border: none;
+  margin: 10px;
   cursor: pointer;
-} */
-#gameOverModal .modal-content {
-  background: transparent;
-  color: white;
-  text-align: center;
-  font-size: 28px;
-  font-weight: bold;
-  border: none;
-  padding: 20px;
+  font-size: 16px;
+  transition: background-color 0.2s;
 }
 
-#gameOverModal .modal-content h2 {
-  font-size: 40px;
-  color: red; /* Makes it stand out */
-  text-transform: uppercase;
-  margin-bottom: 10px;
+.menu-button:hover {
+  background-color: #777;
 }
 
-#gameOverModal .modal-content p {
-  font-size: 22px;
+.cell {
+  position: absolute;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 0 1px rgba(255, 255, 255, 0.3);
+
+  position: absolute;
+  transition: none;
+  will-change: transform;
+}
+
+h2 {
+  margin-bottom: 20px;
+}
+
+.row {
+  display: flex;
+}
+
+.game-info {
   margin-top: 5px;
-}
-
-#gameOverModal .modal-content #finalScore {
-  font-weight: bold;
-  font-size: 26px;
-  color: yellow; /* Highlight the score */
-}
-
-
-
-.modal-content button:hover {
-  background: #e02a21;
+  display: flex;
+  justify-content: space-between;
 }
