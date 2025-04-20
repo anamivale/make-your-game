@@ -7,6 +7,7 @@ import {
   renderNextPiece,
 } from "./createElements.js";
 import { CELL_SIZE, COLS, ROWS, gameState } from "./globalVariables.js";
+import { showFailureStory, story } from "./storyboard.js";
 import { updateScore, updateTimer } from "./updateUi.js";
 
 // DOM Elements
@@ -219,98 +220,103 @@ function mergePiece() {
       }
     }
   }
+
 }
 
-// Remove completed lines
 function removeLines() {
   let linesCleared = 0;
 
   for (let y = ROWS - 1; y >= 0; y--) {
     if (gameState.grid[y].every((value) => value !== 0)) {
-      // Remove the line
       gameState.grid.splice(y, 1);
-      // Add a new empty line at the top
       gameState.grid.unshift(Array(COLS).fill(0));
       linesCleared++;
-      // Check the same row again since we've moved rows down
       y++;
     }
   }
 
   if (linesCleared > 0) {
-    // Update score and level
 
     gameState.score += 10 * gameState.level * linesCleared;
-    gameState.lines += linesCleared ;
 
-    // Level up every 10 lines
-    const newLevel = Math.floor(gameState.lines / 10) + 1;
-    if (newLevel > gameState.level) {
-      gameState.level = newLevel;
-      // Speed up the game
-      gameState.dropInterval = Math.max(
-        100,
-        1000 - (gameState.level - 1) * 100
-      );
-      console.log(gameState.dropInterval);
-    }
+    gameState.lines += linesCleared;
+
+    const newLevel = Math.floor(gameState.lines / 2);
 
     updateScore();
+
+    if (newLevel > gameState.level) {
+      gameState.level = newLevel;
+      // gameState.dropInterval = Math.max(
+      //   100,
+      //   1000 - (gameState.level - 1) * 100
+      // );
+      console.log(gameState.dropInterval);
+      story()
+
+    }
+
+
   }
 }
 
-// Update score display
 
-// Game over
-function gameOver() {
+
+export function gameOver() {
+
   gameState.gameOver = true;
+  if (gameState.level < 10) {
+    showFailureStory()
+  }
+  if (gameState.level >= 10) {
+    document.getElementById("game-over-text").textContent = "You won"
+  }
+
   gameOverMenu.style.visibility = "visible";
   cancelAnimationFrame(animationId);
 
   gameState.piece = null;
   gameState.nextPiece = null;
   gameState.startTime = null;
+  gameState.totalPausedTime = 0
 }
 
-// Pause/resume the game
 function togglePause() {
   gameState.paused = !gameState.paused;
 
   if (gameState.paused) {
+    gameState.pauseStart = Date.now()
     pauseMenu.style.visibility = "visible";
     cancelAnimationFrame(animationId);
   } else {
+    if (gameState.pauseStart) {
+      gameState.totalPausedTime += Date.now() - gameState.pauseStart;
+      gameState.pauseStart = null;
+    }
     pauseMenu.style.visibility = "hidden";
     lastFrameTime = performance.now();
     animationId = requestAnimationFrame(gameLoop);
   }
 }
 
-// Render the game board efficiently
 
-// Main game loop
 function gameLoop(timestamp) {
   const deltaTime = timestamp - lastFrameTime;
   lastFrameTime = timestamp;
 
-  // Check if enough time has passed to move the piece down
   gameState.lastDropTime += deltaTime;
   if (gameState.lastDropTime >= gameState.dropInterval) {
     moveDown();
     gameState.lastDropTime = 0;
   }
 
-  // Update timer
   updateTimer();
 
-  // Render the game
   render();
 
-  // Continue the game loop
   animationId = requestAnimationFrame(gameLoop);
 }
 
-// Keyboard controls
 document.addEventListener("keydown", (e) => {
   if (gameState.gameOver) return;
 
@@ -355,6 +361,7 @@ newGameButton.addEventListener("click", init);
 // Start the game
 
 document.getElementById("start").addEventListener("click", () => {
+  alert("Every journey begins with a single block. You learn how pieces fall, how they rest, how they align.")
   init();
   document.getElementById("start").style.display = "none";
 });
