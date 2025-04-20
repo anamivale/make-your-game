@@ -31,20 +31,20 @@ Motions triggered by a key must not jank or stutter.
 ## Installation
 1. Clone the repository
 ```bash
-$ git clone https://learn.zone01kisumu.ke/git/bobaigwa/make-your-game
+git clone https://learn.zone01kisumu.ke/git/bobaigwa/make-your-game
 ```
 2. Navigate to the project directory
 ```bash
-$ cd make-your-game
+cd make-your-game
 ```
-3. Install dependencies
-```bash
-npm install
-```
+
 ## Usage 
+Open live server, 
+open  browser and open the link below
 ```bash
-$ npm start 
+http://127.0.0.1:5500/index.html
 ```
+
 ## Contributing 
 Contributions are what make the open-source  community such an amazing place to learn, inspire and create. Any contributions made are highly appreciated.
 
