@@ -71,4 +71,6 @@ export  let gameState = {
   lastDropTime: 0,
   dropInterval: 1000,
   activeCells: new Map(),
+  pauseStart : null,
+  totalPausedTime :0,
 };

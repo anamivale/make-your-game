@@ -10,6 +10,7 @@ export function updateScore() {
   scoreElement.textContent = gameState.score;
   levelElement.textContent = gameState.level;
   linesElement.textContent = gameState.lines;
+ 
 }
 
 export function updateTimer() {
@@ -17,7 +18,7 @@ export function updateTimer() {
 
   const currentTime = Date.now();
   gameState.currentTime = Math.floor(
-    (currentTime - gameState.startTime) / 1000
+    (currentTime - gameState.startTime- gameState.totalPausedTime) / 1000
   );
 
   const minutes = Math.floor(gameState.currentTime / 60)
