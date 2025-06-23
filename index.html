@@ -14,8 +14,57 @@
 
         <!-- Game cells will be created by JavaScript -->
         <div class="game-over" id="game-over">
-          <h2>Game Over</h2>
+          <h2 id="game-over-text">Game Over</h2>
           <button class="menu-button" id="restart-button">Restart</button>
+        </div>
+
+        <!-- Player Name Input Modal -->
+        <div class="name-input-modal" id="name-input-modal">
+          <div class="modal-content">
+            <h2>Enter Your Name</h2>
+            <p>Submit your score to the leaderboard!</p>
+            <form id="name-form">
+              <input
+                type="text"
+                id="player-name"
+                placeholder="Enter your name"
+                maxlength="20"
+                required
+              />
+              <div class="modal-buttons">
+                <button type="submit" class="menu-button">Submit Score</button>
+                <button type="button" class="menu-button" id="skip-score">Skip</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Scoreboard Modal -->
+        <div class="scoreboard-modal" id="scoreboard-modal">
+          <div class="modal-content scoreboard-content">
+            <h2>Scoreboard</h2>
+            <div id="score-message" class="score-message"></div>
+            <div class="scoreboard-table">
+              <div class="table-header">
+                <span>Rank</span>
+                <span>Name</span>
+                <span>Score</span>
+                <span>Time</span>
+              </div>
+              <div id="scores-list" class="scores-list">
+                <!-- Scores will be populated by JavaScript -->
+              </div>
+            </div>
+            <div class="pagination" id="pagination">
+              <button id="prev-page" class="menu-button">←</button>
+              <span id="page-info">Page 1/1</span>
+              <button id="next-page" class="menu-button">→</button>
+            </div>
+            <div class="modal-buttons">
+              <button class="menu-button" id="close-scoreboard">Close</button>
+              <button class="menu-button" id="new-game-from-scoreboard">New Game</button>
+            </div>
+          </div>
         </div>
         <div class="pause-menu" id="pause-menu">
           <h2>Paused</h2>
@@ -61,5 +110,6 @@
     </div>
 
     <script type="module" src="js/main.js"></script>
+    <script type="module" src="js/scoreboard.js"></script>
   </body>
 </html>
