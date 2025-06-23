@@ -9,6 +9,7 @@ import {
 import { CELL_SIZE, COLS, ROWS, gameState } from "./globalVariables.js";
 import { showFailureStory, story } from "./storyboard.js";
 import { updateScore, updateTimer } from "./updateUi.js";
+import { showNameInput } from "./scoreboard.js";
 
 // DOM Elements
 export const gameContainer = document.getElementById("game-container");
@@ -35,7 +36,7 @@ let animationId = null;
 let lastFrameTime = 0;
 
 // Initialize the game
-function init() {
+export function init() {
   // Reset game state
   gameState.activeCells.forEach((cell) => {
     cell.remove();
@@ -272,13 +273,17 @@ export function gameOver() {
     document.getElementById("game-over-text").textContent = "You won"
   }
 
+  // Show name input for scoreboard
+  setTimeout(() => {
+    showNameInput();
+  }, 1000); // Small delay to let any alerts finish
+
   gameOverMenu.style.visibility = "visible";
   cancelAnimationFrame(animationId);
 
   gameState.piece = null;
   gameState.nextPiece = null;
-  gameState.startTime = null;
-  gameState.totalPausedTime = 0
+  // Don't reset startTime and totalPausedTime yet - needed for scoreboard
 }
 
 function togglePause() {
@@ -357,6 +362,9 @@ document.addEventListener("keydown", (e) => {
 restartButton.addEventListener("click", init);
 continueButton.addEventListener("click", togglePause);
 newGameButton.addEventListener("click", init);
+
+// Listen for new game requests from scoreboard
+window.addEventListener('newGameRequested', init);
 
 // Start the game
 
