@@ -100,3 +100,147 @@ h2 {
   display: flex;
   justify-content: space-between;
 }
+
+/* Modal Styles */
+.name-input-modal,
+.scoreboard-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.9);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 20;
+  visibility: hidden;
+}
+
+.modal-content {
+  background-color: #222;
+  border: 2px solid #444;
+  border-radius: 8px;
+  padding: 30px;
+  max-width: 400px;
+  width: 90%;
+  text-align: center;
+}
+
+.scoreboard-content {
+  max-width: 600px;
+  width: 95%;
+}
+
+.modal-content h2 {
+  margin-bottom: 15px;
+  color: #fff;
+}
+
+.modal-content p {
+  margin-bottom: 20px;
+  color: #ccc;
+}
+
+#player-name {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 20px;
+  border: 2px solid #444;
+  border-radius: 4px;
+  background-color: #333;
+  color: #fff;
+  font-size: 16px;
+  text-align: center;
+}
+
+#player-name:focus {
+  outline: none;
+  border-color: #666;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Scoreboard Styles */
+.score-message {
+  background-color: #333;
+  border: 1px solid #555;
+  border-radius: 4px;
+  padding: 15px;
+  margin-bottom: 20px;
+  color: #4CAF50;
+  font-weight: bold;
+}
+
+.scoreboard-table {
+  margin-bottom: 20px;
+}
+
+.table-header {
+  display: grid;
+  grid-template-columns: 1fr 2fr 2fr 1.5fr;
+  gap: 10px;
+  padding: 10px;
+  background-color: #333;
+  border-radius: 4px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.scores-list {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.score-row {
+  display: grid;
+  grid-template-columns: 1fr 2fr 2fr 1.5fr;
+  gap: 10px;
+  padding: 8px 10px;
+  border-bottom: 1px solid #444;
+  transition: background-color 0.2s;
+}
+
+.score-row:hover {
+  background-color: #333;
+}
+
+.score-row.current-player {
+  background-color: #2a4a2a;
+  border: 1px solid #4CAF50;
+  border-radius: 4px;
+  margin: 2px 0;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+#page-info {
+  color: #ccc;
+  font-size: 14px;
+}
+
+.pagination .menu-button {
+  padding: 8px 12px;
+  font-size: 14px;
+}
+
+.pagination .menu-button:disabled {
+  background-color: #333;
+  color: #666;
+  cursor: not-allowed;
+}
+
+.pagination .menu-button:disabled:hover {
+  background-color: #333;
+}
