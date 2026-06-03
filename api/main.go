@@ -106,6 +106,11 @@ func enableCORS(w http.ResponseWriter) {
 	w.Header().Set("Access-Control-Allow-Headers", "Content-Type")
 }
 
+// Handler is the Vercel serverless entry point.
+func Handler(w http.ResponseWriter, r *http.Request) {
+	handleScores(w, r)
+}
+
 // handleScores handles both GET and POST requests for scores
 func handleScores(w http.ResponseWriter, r *http.Request) {
 	enableCORS(w)
